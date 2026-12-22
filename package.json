@@ -1,0 +1,13 @@
+{
+  "name": "branchlab",
+  "version": "0.1.0",
+  "description": "Practise Git with a visual commit graph and guided challenges.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
