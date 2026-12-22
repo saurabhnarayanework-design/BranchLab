@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15-intel, windows-latest]
+        os: [ubuntu-latest, macos-26-intel, windows-latest]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
