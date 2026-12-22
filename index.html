@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise Git in a safe, interactive terminal. Explore branches, commits and merge conflicts in a live graph.">
+  <title>BranchLab · Learn Git by doing</title>
+  <link rel="icon" href="./src/mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame bar">
+      <div class="brand"><img src="./src/mark.svg" width="36" height="36" alt="">BranchLab</div>
+      <nav aria-label="Practice mode">
+        <button id="challenges"><i data-icon="flag"></i>Challenges</button>
+        <button id="sandbox"><i data-icon="box"></i>Sandbox</button>
+      </nav>
+      <button id="guide" class="bordered"><i data-icon="book"></i>Command guide <kbd>?</kbd></button>
+    </div>
+  </header>
+  <main class="frame">
+    <aside class="card" id="course" aria-label="Practice instructions"></aside>
+    <section class="card graph" aria-label="Commit graph">
+      <div class="toolbar">
+        <h2><i data-icon="graph"></i>Commit graph</h2>
+        <div class="tools">
+          <button id="undo" aria-label="Undo" title="Undo one change"><i data-icon="undo"></i><span>Undo</span></button>
+          <button id="redo" title="Redo one change" aria-label="Redo"><i data-icon="redo"></i></button>
+          <button id="reset" title="Restart this workspace"><i data-icon="reset"></i>Reset</button>
+        </div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="History. Select a commit to inspect its snapshot.">
+        <div id="canvas"></div>
+      </div>
+      <div class="graphFoot">
+        <div class="zoom bordered">
+          <button id="minus" aria-label="Zoom out">−</button>
+          <button id="scale" title="Reset zoom">100%</button>
+          <button id="plus" aria-label="Zoom in">+</button>
+        </div>
+        <span><i data-icon="pointer"></i>Select a commit to inspect</span>
+      </div>
+    </section>
+    <section class="terminal" aria-label="Practice terminal">
+      <div class="toolbar">
+        <h2><i data-icon="terminal"></i>Terminal</h2>
+        <span class="sim">Simulated</span>
+        <button id="clear"><i data-icon="clear"></i>Clear</button>
+      </div>
+      <div id="screen">
+        <div id="transcript" role="log" aria-label="Command history" aria-live="polite"></div>
+        <form id="prompt">
+          <label for="command"><span>acorn</span> <b id="branch"></b> <strong>❯</strong></label>
+          <input id="command" aria-label="Enter a practice command" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="240" placeholder="Type a command…">
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <span id="storage" role="status"></span>
+    <span><kbd>↑</kbd><kbd>↓</kbd> History <kbd>Tab</kbd> Complete <kbd>?</kbd> Commands</span>
+  </footer>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="toolbar">
+      <h2 id="heading"></h2>
+      <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <noscript>BranchLab needs JavaScript enabled to run its Git simulator.</noscript>
+</body>
+</html>
